@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model exams {
+  id        Int      @id @default(autoincrement())
+  title     String?
+  date      DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model halls {
+  id        Int      @id @default(autoincrement())
+  name      String
+  capacity  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model halltickets {
+  id        Int      @id @default(autoincrement())
+  studentId Int
+  examId    Int
+  seatNo    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model leaverequests {
+  id        Int      @id @default(autoincrement())
+  staffId   Int
+  reason    String?
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model leaves {
+  id        Int      @id @default(autoincrement())
+  staffId   Int
+  fromDate  DateTime
+  toDate    DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model notifications {
+  id        Int      @id @default(autoincrement())
+  title     String
+  body      String?
+  targetId  Int?
+  createdAt DateTime @default(now())
+}
+
+model results {
+  id        Int      @id @default(autoincrement())
+  studentId Int
+  examId    Int
+  grade     String?
+  marks     Int?
+  createdAt DateTime @default(now())
+}
+
+model schedules {
+  id        Int      @id @default(autoincrement())
+  examId    Int
+  hallId    Int?
+  startAt   DateTime?
+  endAt     DateTime?
+  createdAt DateTime @default(now())
+}
+
+model staffs {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String?  @unique
+  role      String?
+  createdAt DateTime @default(now())
+}
+
+model students {
+  id        Int      @id @default(autoincrement())
+  name      String
+  regNo     String?  @unique
+  email     String?
+  createdAt DateTime @default(now())
+}
+
+model users {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  role      String?
+  createdAt DateTime @default(now())
+}
